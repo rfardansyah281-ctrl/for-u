@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>untuk dede</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6e7,#fff0f7);
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:420px;
+    height:85vh;
+    background:rgba(255,255,255,.9);
+    backdrop-filter:blur(10px);
+    border-radius:30px;
+    padding:25px;
+    box-shadow:0 15px 40px rgba(255,105,180,.25);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.page{
+    position:absolute;
+    inset:0;
+    padding:30px;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    animation:fade .8s;
+}
+
+.page.active{
+    display:flex;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.anime{
+    width:220px;
+    margin-bottom:20px;
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+h1{
+    color:#ff4f8b;
+    margin-bottom:15px;
+}
+
+p{
+    color:#555;
+    line-height:1.8;
+    font-size:1rem;
+}
+
+button{
+    margin-top:25px;
+    border:none;
+    padding:14px 28px;
+    border-radius:30px;
+    background:#ff6ea9;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.sakura{
+    position:fixed;
+    top:-20px;
+    font-size:20px;
+    animation:fall linear infinite;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.final{
+    position:fixed;
+    inset:0;
+    background:rgba(255,182,193,.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:999;
+    color:white;
+    text-align:center;
+}
+
+.final h1{
+    color:white;
+    font-size:3rem;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="page active">
+        <img class="anime" src="ambar.png">
+        <h1>bebe ada pesan buat dede 💌</h1>
+        <p>
+            bebe bikin ini khusus buat dedee.
+            tolong baca sampai akhir ya cintaaa
+        </p>
+        <button onclick="next()">Lanjut</button>
+    </div>
+
+    <div class="page">
+        <img class="anime" src="d2.png">
+        <h1>💌</h1>
+        <p>
+            aku minta maaf yaa uda bikin kamu pundung ggra perbuatan aku, aku gatau kalo kata "dih" itu kasar apalagi ni kamu lagi haid lagi sensitif' nya dan untuk itu, aku minta maaf yaa sayang ku cintakuuu
+        </p>
+        <button onclick="next()">Lanjut</button>
+    </div>
+
+    <div class="page">
+        <img class="anime" src="d3.png">
+        <h1>💌</h1>
+        <p>
+            aku juga mau ngucapin banyak banyak terimakasi karna udah nerima aku lagi padahal kesalahan yg aku buat ke kamu itu uda fatal bgt, aku beneran sayang sm mu serius, semoga kita bertahan lamaa yaaa, TERIMAKASIH BANYAK BUAT SEMUANYAA YAA SAYANGG
+        </p>
+        <button onclick="next()">Lanjut</button>
+    </div>
+
+    <div class="page">
+        <img class="anime" src="babam.jpg">
+        <h1>💌</h1>
+        <p>
+            aku cuma mau minta satu hal...
+            setelah kamu liat semua ini, kita baikann yaa aku gatau harus pake cara apalagi biar kamu maafin aku, BAIKANN OKAYYY??
+        </p>
+        <button onclick="next()">Lanjut</button>
+    </div>
+
+    <div class="page">
+        <img class="anime" src="d1.png">
+        <h1>💌</h1>
+        <p>
+            aku bakal berusaha jadi lebih baikk nnti setelah kamu maafin aku dan mau baikan, bonus nyaa aku sayang' dehhh aku kangenn banget sm kamuu
+        </p>
+        <button onclick="showLove()">aku maafin</button>
+    </div>
+
+</div>
+
+<div class="final" id="final">
+    <h1>MAACIIII DEDEE</h1>
+    <p style="font-size:22px">
+        makasih udah mau maafin bebee🤍
+    </p>
+</div>
+
+<script>
+const pages=document.querySelectorAll('.page');
+let current=0;
+
+function next(){
+    pages[current].classList.remove('active');
+    current++;
+    pages[current].classList.add('active');
+}
+
+function showLove(){
+
+    document.getElementById("final").style.display="flex";
+
+    for(let i=0;i<300;i++){
+
+        let love=document.createElement("div");
+        love.innerHTML="🤍";
+
+        love.style.position="fixed";
+        love.style.left=Math.random()*100+"vw";
+        love.style.top="100vh";
+        love.style.fontSize=(Math.random()*40+20)+"px";
+        love.style.zIndex="1000";
+
+        document.body.appendChild(love);
+
+        let duration=Math.random()*3+2;
+
+        love.animate([
+        {
+            transform:"translateY(0)",
+            opacity:1
+        },
+        {
+            transform:`translateY(-120vh) translateX(${Math.random()*300-150}px) rotate(720deg)`,
+            opacity:0
+        }
+        ],{
+            duration:duration*1000,
+            easing:"ease-out"
+        });
+
+        setTimeout(()=>{
+            love.remove();
+        },duration*1000);
+    }
+}
+
+/* sakura */
+for(let i=0;i<25;i++){
+
+    let sakura=document.createElement("div");
+
+    sakura.classList.add("sakura");
+    sakura.innerHTML="🎀";
+
+    sakura.style.left=Math.random()*100+"vw";
+    sakura.style.animationDuration=(Math.random()*8+5)+"s";
+    sakura.style.fontSize=(Math.random()*20+15)+"px";
+
+    document.body.appendChild(sakura);
+}
+</script>
+
+</body>
+  </html>
